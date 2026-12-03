@@ -21,6 +21,7 @@ def part2(grid):
     count = 0
     for i, (r1, c1) in enumerate(trees):
         # Later trees in row-major order are in the same row or below (dy >= 0)
+        # We try to look for the coordinate on the same edge of the coor from (r1, c1)
         for r2, c2 in trees[i+1:]:
             dx = c2 - c1   # columns to the right
             dy = r2 - r1   # rows down

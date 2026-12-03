@@ -14,6 +14,8 @@ for each tree coordinate, we look for every other tree ~~(we cannot guarantee mo
 
 so how do we guarantee only count each square once in this case?
 
-- we can probably use the fact that each square is formed by a unique set of 4 (x, y) coordinates.
-
-- we can probably enforce RIGHT, ~~but bottom might not be guaranteed here since the TOP RIGHT corner can be on higher or lower row.~~ actually RIGHT DOWN is still a right choice here since the top right coordinate that is on higher row than top left coordinate will be caught from another side of the same square.
+- every square has 4 sides. walking around it in one direction, the side vectors are each 90° apart.
+- the 4 regions (dx > 0, dy >= 0), (dx <= 0, dy > 0), (dx < 0, dy <= 0), (dx >= 0, dy < 0) cover every direction with no overlap, and each rotation moves a vector to the next region.
+- so exactly one side of every square points strictly RIGHT and level-or-DOWN. we only count from that side.
+- a side pointing up-right gets skipped, but the same square is still counted from its next side, which points right-down.
+- A is no longer "the top-left corner", it's just the start of that one side.
